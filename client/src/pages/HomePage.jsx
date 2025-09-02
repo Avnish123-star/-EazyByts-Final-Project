@@ -14,7 +14,7 @@ function HomePage() {
     const fetchEvents = async () => {
       try {
         // Build the URL dynamically based on the selected category
-        let url = 'http://localhost:3000/api/events';
+        let url = `${import.meta.env.VITE_API_BASE_URL}/api/events`;
         if (selectedCategory !== 'All') {
           url += `?category=${selectedCategory}`;
         }

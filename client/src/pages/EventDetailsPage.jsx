@@ -15,13 +15,13 @@ function EventDetailsPage() {
     const fetchDetails = async () => {
       try {
         // 1. Event ki details fetch karein (purana code)
-        const eventRes = await axios.get(`http://localhost:3000/api/events/${id}`);
+        const eventRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/events/${id}`);
         setEvent(eventRes.data);
 
         // 2. NEW: Check karein ki user logged in hai ya nahi
         if (user && user.token) {
           const config = { headers: { Authorization: `Bearer ${user.token}` } };
-          const bookingsRes = await axios.get('http://localhost:3000/api/bookings/my-bookings', config);
+          const bookingsRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/bookings/my-bookings`, config);
           
           // 3. NEW: Check karein ki kya yeh event bookings ki list mein hai
           const alreadyBooked = bookingsRes.data.some(booking => booking.event._id === id);

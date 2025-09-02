@@ -15,7 +15,7 @@ function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3000/api/users/login', formData);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/users/login`, formData);
       login(response.data);
       navigate('/');
     } catch (error) {

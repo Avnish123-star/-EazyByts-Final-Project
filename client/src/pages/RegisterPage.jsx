@@ -13,7 +13,7 @@ function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:3000/api/users/register', formData);
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/users/register`, formData);
       alert('Registration successful! Please log in.');
       navigate('/login');
     } catch (error) {

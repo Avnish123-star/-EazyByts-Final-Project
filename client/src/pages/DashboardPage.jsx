@@ -15,7 +15,7 @@ function DashboardPage() {
           const config = {
             headers: { Authorization: `Bearer ${user.token}` },
           };
-          const response = await axios.get('http://localhost:3000/api/bookings/my-bookings', config);
+          const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/bookings/my-bookings`, config);
           setBookings(response.data);
         } catch (error) {
           console.error('Failed to fetch bookings:', error);
