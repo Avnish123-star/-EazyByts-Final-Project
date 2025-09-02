@@ -14,7 +14,7 @@ function EventDetailsPage() {
   useEffect(() => {
     const fetchDetails = async () => {
       try {
-        // 1. Event ki details fetch karein (purana code)
+        // 1. Event ki details fetch karein
         const eventRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/events/${id}`);
         setEvent(eventRes.data);
 
